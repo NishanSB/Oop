@@ -2,14 +2,14 @@
 #include <stdexcept>
 using namespace std;
 
-const double EngineMaxTemp = 950;
+const double EngineMaxTemp = 950; //safety limits for all componentns all supporting correct units
 const double TyreMinPressure = 150;
 const double TyreMaxPressure = 250;
 const int MaxLandings = 2000;
 const double PumpMinPressure = 1000;
 const double PumpMaxPressure = 2000;
 
-Component::Component(string componentId, Sensor* componentSensor)
+Component::Component(string componentId, Sensor* componentSensor) // shared component behaviour
 {
     if (componentId == "")
     {
@@ -18,7 +18,7 @@ Component::Component(string componentId, Sensor* componentSensor)
     }
     id = componentId;
     flightHours = 0;
-    sensor = componentSensor; // was sensor - componentSensor which caused a crash
+    sensor = componentSensor; // was sensor - componentSensor which caused a crash needed to replace with =
 }
 
 Component::~Component()
@@ -41,7 +41,7 @@ Sensor* Component::getSensor() const
     return sensor;
 }
 
-void Component::recordFlight(double hours)
+void Component::recordFlight(double hours) //no more than 20 flight hours and no less than 0
 {
     if (hours <= 0 or hours > 20)
     {
@@ -50,23 +50,23 @@ void Component::recordFlight(double hours)
     flightHours = flightHours + hours;
 }
 
-void Component::resetMaintenance()
+void Component::resetMaintenance() //resets flighthours to 0 as it is a new maintenance period
 {
     flightHours = 0;
 }
 
 
-EngineComponent::EngineComponent(string componentId)
+EngineComponent::EngineComponent(string componentId) // each child creates the sensor it needs and passes it up
 :Component(componentId, new TemperatureSensor("Engine temperature", 200))
 {
 }
 
-string EngineComponent::getType() const
+string EngineComponent::getType() const //returns engine component type
 {
     return "Engine";
 }
 
-HealthStatus EngineComponent::healthStatus() const
+HealthStatus EngineComponent::healthStatus() const //returns engine health status
 {
     if (getSensor()->read() > EngineMaxTemp)
     {

@@ -11,7 +11,7 @@ MaintenanceChecker::MaintenanceChecker(double intervalHours)
     serviceIntervalHours = intervalHours;
 }
 
-HealthStatus MaintenanceChecker::check(Component* component, string& reason) const
+HealthStatus MaintenanceChecker::check(Component* component, string& reason) const // service interval hours checked the same way for every component
 {
     if (component->getFlightHours() >= serviceIntervalHours)
     {
@@ -19,7 +19,7 @@ HealthStatus MaintenanceChecker::check(Component* component, string& reason) con
         return MAINTENANCE_NEEDED;
     }
 
-    if (component->healthStatus() == MAINTENANCE_NEEDED)
+    if (component->healthStatus() == MAINTENANCE_NEEDED) // checks health status of any component through polymorphism
     {
         reason = component->getSensor()->getName() + " is not within limits";
         return MAINTENANCE_NEEDED;

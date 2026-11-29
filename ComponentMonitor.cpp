@@ -4,12 +4,12 @@
 using namespace std;
 
 ComponentMonitor::ComponentMonitor(double serviceIntervalHours, AlertSender* alertSender)
-:checker(serviceIntervalHours)
+:checker(serviceIntervalHours) //checker has no constructor so its is set here
 {
     sender = alertSender;
 }
 
-ComponentMonitor::~ComponentMonitor()
+ComponentMonitor::~ComponentMonitor() //monitor has components so it to free up memory
 {
     for (unsigned int i = 0; i < components.size(); i++)
     {
@@ -25,8 +25,8 @@ void ComponentMonitor::addComponent(Component* newComponent)
     }
     if (findComponent(newComponent->getId()) != nullptr)
     {
-        string id = newComponent->getId();
-        delete newComponent;
+        string id = newComponent->getId(); // copies ID before deleting to use for message to user
+        delete newComponent; // waste of memory so deleted
         throw invalid_argument("ID (" + id+ ") is already being used");
     }
     components.push_back(newComponent);
@@ -49,7 +49,7 @@ int ComponentMonitor::getCount() const
     return components.size();
 }
 
-void ComponentMonitor::recordFlight(double hours)
+void ComponentMonitor::recordFlight(double hours) // flight applies to all components
 {
     for (unsigned int i = 0; i < components.size(); i++)
     {
@@ -73,7 +73,7 @@ int ComponentMonitor::checkAll()
     return count;
 }
 
-void ComponentMonitor::showAll() const
+void ComponentMonitor::showAll() const // only displays and does not send alerts
 {
     if (components.size() == 0)
     {

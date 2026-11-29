@@ -8,10 +8,12 @@
 #include <vector>
 using namespace std;
 
-int passed = 0;
+//Automated unit tests for normal, boundary and erroneous data inputs
+
+int passed = 0; 
 int failed = 0;
 
-void check(string testId, string description, string expected, string actual)
+void check(string testId, string description, string expected, string actual) // compares expected and actual results to determine a PASS or FAIL
 {
     if (expected == actual)
     {
@@ -24,7 +26,7 @@ void check(string testId, string description, string expected, string actual)
     }
 }
 
-void check(string testId, string description, double expected, double actual)
+void check(string testId, string description, double expected, double actual) //C++ can pick between this and the first one as this one is used for number results
 {
     if (expected == actual)
     {
@@ -37,7 +39,7 @@ void check(string testId, string description, double expected, double actual)
     }
 }
 
-string statusAfter(Component& component, double reading)
+string statusAfter(Component& component, double reading) // sets reading then returns status
 {
     try
     {
@@ -54,7 +56,7 @@ string testFlight(Component& component, double hours)
 {
     try
     {
-        component.recordFlight(hours);
+        component.recordFlight(hours); // records flight and returns wheter it was accpeted or not
         return "accepted";
     }
     catch (invalid_argument& error)
@@ -63,7 +65,7 @@ string testFlight(Component& component, double hours)
     }
 }
 
-class TestObserver : public AlertObserver
+class TestObserver : public AlertObserver //test observer that counts all the alerts instead of printing them
 {
     public:
     int alertsReceived;
@@ -97,7 +99,7 @@ int main()
     check("Normal4", "Landing gear flight adds hours", 2.5, gear2.getFlightHours());
     check("Normal5", "Landing gear flight adds a landing", 1, gear2.getLandings());
 
-    vector<Component*> list;
+    vector<Component*> list; //each component should run its own getType() through polymorphism
     list.push_back(new EngineComponent("A"));
     list.push_back(new LandingGearComponent("B"));
     list.push_back(new PumpComponent("C"));
@@ -108,7 +110,7 @@ int main()
         types = types + list[i]->getType() + ",";
         delete list[i];
     }
-    check("Normal6", "getType() through Component pointers", "Engine,Landing gear,Pump,", types);
+    check("Normal6", "getType() through Component pointers", "Engine,Landing gear,Pump,", types); //each component should return its own type through polymorphism, even when stored as a component pointer
 
     TestObserver test; //using a test observer for the observer pattern                             
     AlertSender sender;
@@ -134,8 +136,8 @@ int main()
     }
     check("Boundary7", "1999 landings", "GOOD", healthStatusToText(gear3.healthStatus()));
 
-    
-    check("Erroneous1", "Engine is reading 1001 C which is above sensor limit", "rejected", statusAfter(engine, 1001)); //invalid test cases
+
+    check("Erroneous1", "Engine is reading 1001 C which is above sensor limit", "rejected", statusAfter(engine, 1001)); //erroneous test cases
     check("Erroneous2", "Flight is 0 hours", "rejected", testFlight(engine, 0));
     check("Erroneous3", "Flight is 20.1 hours", "rejected", testFlight(engine, 20.1));
 
@@ -155,6 +157,6 @@ int main()
     check("Erroneous6", "Service interval as 0", "rejected", result);
 
     cout << endl << passed << " passed, " << failed << " failed" << endl;
-    return 0;
+    return 0; // finshing exit code signals a correct run
 }
 

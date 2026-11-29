@@ -3,24 +3,24 @@
 #include <vector>
 using namespace std;
 
-class AlertObserver
+class AlertObserver //interface for anything that receives alerts
 {
     public:
     virtual ~AlertObserver();
     virtual void onAlert(std::string message) = 0;
 };
 
-class DisplayNotification : public AlertObserver
+class DisplayNotification : public AlertObserver 
 {
     public:
-    virtual void onAlert(std::string message);
+    virtual void onAlert(std::string message); //prints alert on screen for user
 };
 
 
 class LogNotification : public AlertObserver
 {
     private:
-    std::vector<std::string> log;
+    std::vector<std::string> log; //logs notificaiton in logs
 
     public:
     virtual void onAlert(std::string message);
@@ -28,7 +28,7 @@ class LogNotification : public AlertObserver
     void showLog() const;
 };
 
-class EmailNotification : public AlertObserver
+class EmailNotification : public AlertObserver //prototype email sender to follow UML diagram. Prints what would be emailed for now
 {
     private:
     std::string emailAddress;
@@ -43,7 +43,7 @@ class EmailNotification : public AlertObserver
 class AlertSender
 {
     private:
-    std::vector<AlertObserver*> observers;
+    std::vector<AlertObserver*> observers; //sends alerts to all subscribed observers
 
     public:
     void subscribe(AlertObserver* observer);

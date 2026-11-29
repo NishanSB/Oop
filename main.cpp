@@ -8,7 +8,9 @@
 #include <string>
 using namespace std;
 
-double readNumber(string question)
+//Main menu program for user
+
+double readNumber(string question) //keeps asking user for number until it gets a number
 {
     double number;
     string restOfLine;
@@ -18,7 +20,7 @@ double readNumber(string question)
         cout << question;
         cin >> number;
 
-        if (cin.eof())
+        if (cin.eof())//checks to see if inputting has finished
         {
             throw runtime_error("Input ended");
         }
@@ -27,7 +29,7 @@ double readNumber(string question)
         if (cin.fail())
         {
             gotNumber = false;
-            cin.clear();
+            cin.clear(); // clears error so cin can be used again
         }
 
         getline(cin, restOfLine);
@@ -39,7 +41,7 @@ double readNumber(string question)
     }
 }
 
-string readText(string question)
+string readText(string question) // asks until something is typed
 {
     string text = "";
     while (text == "")
@@ -53,7 +55,7 @@ string readText(string question)
     return text;
 }
 
-Component* askForComponent(ComponentMonitor& monitor)
+Component* askForComponent(ComponentMonitor& monitor) //asks for Id and throws is there is no exisiting component with that ID
 {
     string id = readText("Component ID: ");
     Component* component = monitor.findComponent(id);
@@ -78,7 +80,7 @@ void showMenu()
 
 int main()
 {
-    DisplayNotification display;
+    DisplayNotification display; //alert types are hard coded in this order
     EmailNotification email("acms@gmail.com");
     LogNotification log;
 
@@ -87,7 +89,7 @@ int main()
     sender.subscribe(&email);
     sender.subscribe(&log);
 
-    ComponentMonitor monitor(500, &sender);
+    ComponentMonitor monitor(500, &sender); //service due every 500 flight hours
 
     bool running = true;
     while (running == true)
@@ -125,10 +127,10 @@ int main()
             {
                 Component* component = askForComponent(monitor);
                 Sensor* sensor = component->getSensor();
-                monitor.checkComponent(component);
 
                 double newValue = readNumber("New " + sensor->getName() + " (" + sensor->getUnit() + "): ");
                 sensor->setValue(newValue);
+                monitor.checkComponent(component); //moved after setValue to prevent checking old reading
                 cout << "reading updated" << endl;
             }
             else if (option == 3)

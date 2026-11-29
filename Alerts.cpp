@@ -64,7 +64,7 @@ void AlertSender::subscribe(AlertObserver* observer)
 
 void AlertSender::send(string message)
 {
-    for (unsigned int i = 0; i < observers.size(); i++)
+    for (unsigned int i = 0; i < observers.size(); i++) //observers are sent messages in the order that they subscribed
     {
         observers[i]->onAlert(message);
     }
