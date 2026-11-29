@@ -100,7 +100,7 @@ int main()
             if (option == 1)
             {
                 double type = readNumber("Type (1 = Engine, 2 = Landing Gear, 3 = Pump): ");
-                if (type != 1 && type != 2 && type != 3) // had a semi colon at the end so didnt crashed but caused incorrect funcitonality
+                if (type != 1 && type != 2 && type != 3)
                 {
                     throw invalid_argument("Type must be either 1, 2 or 3");
                 }
@@ -171,6 +171,6 @@ int main()
             running = false;
         }
     }
-    cout << "closing" << endl;
+    cout << "goodbye..." << endl;
     return 0;
 }

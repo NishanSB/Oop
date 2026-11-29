@@ -3,13 +3,13 @@
 #include <string>
 using namespace std;
 
-Sensor::Sensor(string sensorName, double lowest, double highest, double startingValue)
+Sensor::Sensor(string sensorName, double lowest, double highest, double startingValue)// validation for sensor readings and units for each sensor type
 {
     name = sensorName;
     minValue = lowest;
     maxValue = highest;
     value = 0;
-    setValue(startingValue);
+    setValue(startingValue); //starting value goes through check
 }
 
 Sensor::~Sensor()
@@ -21,7 +21,7 @@ string Sensor::getName() const
     return name;
 }
 
-void Sensor::setValue(double newValue)
+void Sensor::setValue(double newValue) //the check for starting value
 {
     if (newValue < minValue or newValue > maxValue)
     {
@@ -32,7 +32,7 @@ void Sensor::setValue(double newValue)
 
 
 TemperatureSensor::TemperatureSensor(string sensorName, double startingValue)
-: Sensor(sensorName, -50, 1000, startingValue)
+: Sensor(sensorName, -50, 1000, startingValue) // -50 to 1000 degrees celsius is range
 {
 }
 
@@ -48,7 +48,7 @@ string TemperatureSensor::getUnit() const
 
 
 PressureSensor::PressureSensor(string sensorName, double highest, double startingValue)
-: Sensor(sensorName, 0, highest, startingValue)
+: Sensor(sensorName, 0, highest, startingValue) //pressure cannot go below 0
 {
 }
 

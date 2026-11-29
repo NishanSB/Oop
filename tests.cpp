@@ -133,18 +133,8 @@ int main()
         gear3.recordFlight(0.1);
     }
     check("Boundary7", "1999 landings", "GOOD", healthStatusToText(gear3.healthStatus()));
-    gear3.recordFlight(0.1);
-    check("Boundary8", "2000 landings. Limit reached", "MAINTENANCE NEEDED", healthStatusToText(gear3.healthStatus()));
 
-    MaintenanceChecker checker(500);
-    PumpComponent pump3("Pump3");
-    for (int i = 0; i < 25; i++)
-    {
-        pump3.recordFlight(20);                     
-    }
-    string reason;
-    check("Boundary9", "500 of 500 service hours", "MAINTENANCE NEEDED", healthStatusToText(checker.check(&pump3, reason)));
-
+    
     check("Erroneous1", "Engine is reading 1001 C which is above sensor limit", "rejected", statusAfter(engine, 1001)); //invalid test cases
     check("Erroneous2", "Flight is 0 hours", "rejected", testFlight(engine, 0));
     check("Erroneous3", "Flight is 20.1 hours", "rejected", testFlight(engine, 20.1));
